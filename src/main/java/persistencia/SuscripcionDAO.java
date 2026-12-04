@@ -16,7 +16,6 @@ public class SuscripcionDAO extends DAOGenerico<Suscripcion>{
         super(Suscripcion.class);
     }
 
-    /** La suscripción más reciente del usuario (o null si nunca ha tenido una). */
     public Suscripcion buscarUltimaPorUsuario(int idUsuario) {
         EntityManager em = JpaUtil.crearEntityManager();
         try {

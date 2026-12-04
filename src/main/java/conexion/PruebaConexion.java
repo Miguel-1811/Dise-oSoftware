@@ -4,9 +4,11 @@
  */
 package conexion;
 
-import entidades.Usuario;
-import jakarta.persistence.EntityManager;
-import persistencia.UsuarioDAO;
+import javax.swing.JOptionPane;
+import javax.swing.SwingUtilities;
+import persistencia.DatosIniciales;
+import persistencia.JpaUtil;
+import presentacion.PantallaLogin1;
 
 /**
  *
@@ -18,38 +20,22 @@ public class PruebaConexion {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-        System.out.println("Iniciando prueba de conexión con JPA y MySQL...");
-
-        UsuarioDAO usuarioDAO = new UsuarioDAO();
-
-        // 1. Crear un usuario de prueba
-        Usuario nuevoUsuario = new Usuario();
-        nuevoUsuario.setNombre("Carlos");
-        nuevoUsuario.setApellido("Pérez");
-        nuevoUsuario.setCorreo("carlos@correo.com");
-        nuevoUsuario.setDireccion("Av. Principal 123");
-        nuevoUsuario.setUsername("carlosp");
-        nuevoUsuario.setContrasena("12345");
-        nuevoUsuario.setRol("CLIENTE");
-
-        // 2. Intentar guardarlo en la base de datos
-        boolean guardado = usuarioDAO.guardar(nuevoUsuario);
-
-        if (guardado) {
-            System.out.println("¡ÉXITO! Conexión establecida y usuario guardado en MySQL.");
-
-            // 3. Probar la consulta (Login)
-            Usuario encontrado = usuarioDAO.iniciarSesion("carlosp", "12345");
-            if (encontrado != null) {
-                System.out.println("Login verificado correctamente para: "
-                        + encontrado.getNombre() + " " + encontrado.getApellido()
-                        + " (ID generado: " + encontrado.getIdUsuario() + ")");
-            } else {
-                System.out.println("Se guardó, pero no se pudo recuperar en el login.");
+        SwingUtilities.invokeLater(() -> {
+            try {
+                JpaUtil.getFabrica();           // crea la conexión y las tablas si no existen
+                DatosIniciales.cargar();        // solo inserta si las tablas están vacías
+            } catch (Exception e) {
+                e.printStackTrace();
+                JOptionPane.showMessageDialog(null,
+                        "No se pudo conectar con la base de datos.\n"
+                        + "Error en la contraseña o usuario de la base de datos"
+                        + "datos incorrectos en la clase META-INF" + e.getMessage(),
+                        "Error en la conexión", JOptionPane.ERROR_MESSAGE);
+                return;
             }
-        } else {
-            System.out.println("ERROR: No se pudo guardar el usuario. Revisa la consola roja abajo.");
-        }
+            Runtime.getRuntime().addShutdownHook(new Thread(JpaUtil::cerrar));
+            new PantallaLogin1().setVisible(true);
+        });
     }
 
 }

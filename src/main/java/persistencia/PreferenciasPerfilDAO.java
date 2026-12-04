@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package persistencia;
+import entidades.Cancion;
 import entidades.PreferenciasPerfil;
 /**
  *
@@ -10,8 +11,8 @@ import entidades.PreferenciasPerfil;
  */
 public class PreferenciasPerfilDAO extends DAOGenerico<PreferenciasPerfil>{
     
-    public PreferenciasPerfilDAO(Class<PreferenciasPerfil> clase) {
-        super(clase);
+    public PreferenciasPerfilDAO() {
+        super(PreferenciasPerfil.class);
     }
     
 }

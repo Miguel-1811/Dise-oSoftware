@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package persistencia;
+import entidades.Cancion;
 import entidades.ConfiguracionReproductor;
 import java.util.List;
 import jakarta.persistence.EntityManager;
@@ -12,8 +13,8 @@ import jakarta.persistence.EntityManager;
  */
 public class ConfiguracionReproductorDAO extends DAOGenerico<ConfiguracionReproductor>{
     
-    public ConfiguracionReproductorDAO(Class<ConfiguracionReproductor> clase) {
-        super(clase);
+    public ConfiguracionReproductorDAO() {
+        super(ConfiguracionReproductor.class);
     }
     
     public ConfiguracionReproductor buscarPorUsuario(int idUsuario) {

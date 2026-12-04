@@ -15,6 +15,8 @@ import java.util.List;
  *
  * @author urias
  */
+@Entity
+@Table(name = "PreferenciasPerfil")
 public class PreferenciasPerfil implements Serializable{
     
     
@@ -24,7 +26,7 @@ public class PreferenciasPerfil implements Serializable{
     private int idPreferencias;
     
     @Column(name = "idioma", length = 30, nullable = false)
-    private String idiioma;
+    private String idioma;
     
     
     @Column(name= "genero_preferido, length = 40")
@@ -33,8 +35,8 @@ public class PreferenciasPerfil implements Serializable{
     public PreferenciasPerfil() {
     }
 
-    public PreferenciasPerfil(String idiioma, String generoPreferido) {
-        this.idiioma = idiioma;
+    public PreferenciasPerfil(String idioma, String generoPreferido) {
+        this.idioma = idioma;
         this.generoPreferido = generoPreferido;
     }
 
@@ -46,12 +48,12 @@ public class PreferenciasPerfil implements Serializable{
         this.idPreferencias = idPreferencias;
     }
 
-    public String getIdiioma() {
-        return idiioma;
+    public String getIdioma() {
+        return idioma;
     }
 
-    public void setIdiioma(String idiioma) {
-        this.idiioma = idiioma;
+    public void setIdioma(String idiioma) {
+        this.idioma = idiioma;
     }
 
     public String getGeneroPreferido() {
@@ -64,7 +66,7 @@ public class PreferenciasPerfil implements Serializable{
 
     @Override
     public String toString() {
-        return "PreferenciasPerfil{" + "idiioma=" + idiioma + ", generoPreferido=" + generoPreferido + '}';
+        return "PreferenciasPerfil{" + "idiioma=" + idioma + ", generoPreferido=" + generoPreferido + '}';
     }
 
     @Override

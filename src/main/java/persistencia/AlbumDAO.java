@@ -10,8 +10,8 @@ import entidades.Album;
  */
 public class AlbumDAO extends DAOGenerico<Album>{
     
-    public AlbumDAO(Class<Album> clase) {
-        super(clase);
+    public AlbumDAO() {
+        super(Album.class);
     }
     
 }

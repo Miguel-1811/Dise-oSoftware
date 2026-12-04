@@ -13,7 +13,7 @@ import jakarta.persistence.Persistence;
  * @author urias
  */
 public final class JpaUtil {
-    public static final String UNIDAD_PERSISTENCIA = "PlataformaMultimediaPU";
+    public static final String UNIDAD_PERSISTENCIA = "MiUnidadPersistencia";
 
     private static EntityManagerFactory fabrica;
 
@@ -27,7 +27,6 @@ public final class JpaUtil {
         return fabrica;
     }
 
-    /** Cada operación de un DAO abre su propio EntityManager y lo cierra al terminar. */
     public static EntityManager crearEntityManager() {
         return getFabrica().createEntityManager();
     }

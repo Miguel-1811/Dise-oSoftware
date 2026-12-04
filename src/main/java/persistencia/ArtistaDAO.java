@@ -10,8 +10,8 @@ import entidades.Artista;
  */
 public class ArtistaDAO extends DAOGenerico<Artista>{
     
-    public ArtistaDAO(Class<Artista> clase) {
-        super(clase);
+    public ArtistaDAO() {
+        super(Artista.class);
     }
     
 }

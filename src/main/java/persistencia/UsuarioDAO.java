@@ -23,7 +23,7 @@ public class UsuarioDAO extends DAOGenerico<Usuario>{
     }
 
     public Usuario buscarPorUsuario(String usuario) {
-        return buscarUno("SELECT u FROM Usuario u WHERE u.usuario = :v", usuario);
+        return buscarUno("SELECT u FROM Usuario u WHERE u.username = :v", usuario);
     }
 
     public Usuario buscarPorCorreo(String correo) {
@@ -41,7 +41,7 @@ public class UsuarioDAO extends DAOGenerico<Usuario>{
     }
 
     
-    //Este metodo es apra los juego ya jugados por el suuario
+    
     public List<Juego> listarJuegosJugados(int idUsuario) {
         EntityManager em = JpaUtil.crearEntityManager();
         try {
@@ -54,7 +54,7 @@ public class UsuarioDAO extends DAOGenerico<Usuario>{
     }
 
     
-    //Se agrega el juego al historial del usuario
+    
     public void registrarJuegoJugado(int idUsuario, int idJuego) {
         EntityManager em = JpaUtil.crearEntityManager();
         try {

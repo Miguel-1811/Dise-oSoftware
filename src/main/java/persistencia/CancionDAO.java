@@ -13,9 +13,10 @@ import jakarta.persistence.TypedQuery;
  */
 public class CancionDAO extends DAOGenerico<Cancion>{
     
-    public CancionDAO(Class<Cancion> clase) {
-        super(clase);
+    public CancionDAO() {
+        super(Cancion.class);
     }
+
     
     public List<Cancion> buscar(String texto) {
         EntityManager em = JpaUtil.crearEntityManager();

@@ -17,7 +17,6 @@ public class JuegoDAO extends DAOGenerico<Juego>{
         super(Juego.class);
     }
 
-    /** Busca por texto en el nombre y, opcionalmente, por género (null o vacío = todos). */
     public List<Juego> buscar(String texto, String genero) {
         EntityManager em = JpaUtil.crearEntityManager();
         try {

@@ -28,7 +28,6 @@ public class PagoDAO extends DAOGenerico<Pago>{
         }
     }
 
-    /** Pagos del usuario entre dos fechas (ambas incluidas). */
     public List<Pago> listarPorUsuarioYFechas(int idUsuario, Date desde, Date hasta) {
         EntityManager em = JpaUtil.crearEntityManager();
         try {
